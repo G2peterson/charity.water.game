@@ -3,136 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mission: Charity</title>
+<title>Mission: Charity Water One</title>
 <style>
   :root{
     --bg:#0b1a2e;
     --card:rgba(255,255,255,0.08);
     --border:rgba(255,255,255,0.25);
     --text:#ffffff;
-    --muted:rgba(255,255,255,0.75);
+    --muted:rgba(255,255,255,0.78);
     --yellow:#ffc907;
+    --blue:#4FC3F7;
   }
   *{box-sizing:border-box}
-  body{
-    margin:0;
-    font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    padding:16px;
-  }
-  .wrap{max-width:900px;margin:0 auto;display:grid;gap:12px}
-  .top{
-    display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;
-    padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--card);
-  }
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);padding:16px}
+  .wrap{max-width:920px;margin:0 auto;display:grid;gap:12px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
   h1{margin:0;font-size:22px;letter-spacing:0.2px}
   .sub{margin:4px 0 0;color:var(--muted);font-size:13px}
-  .badge{
-    border:1px solid var(--border);
-    border-radius:999px;
-    padding:6px 10px;
-    background:rgba(0,0,0,0.15);
-    font-weight:800;
-    font-size:13px;
-    white-space:nowrap;
-  }
+  .badge{border:1px solid var(--border);border-radius:999px;padding:6px 10px;background:rgba(0,0,0,0.15);font-weight:900;font-size:13px;white-space:nowrap}
 
-  .grid{display:grid;grid-template-columns: 1.25fr 0.75fr; gap:12px;}
-  @media (max-width: 860px){ .grid{grid-template-columns:1fr;} }
+  .grid{display:grid;grid-template-columns:1.35fr 0.65fr;gap:12px}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
 
-  .card{
-    padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--card);
-  }
+  .card{padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
   .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
   .k{color:var(--muted);font-size:13px}
   .v{font-size:18px;font-weight:900}
   .mini{font-size:12px;color:var(--muted)}
   .divider{height:1px;background:var(--border);margin:12px 0}
 
-  /* Emoji map */
-  .mapLine{
-    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
-    font-size:22px;
-    padding:12px;
-    border:1px solid var(--border);
-    border-radius:12px;
-    background:rgba(0,0,0,0.12);
-  }
-  .chip{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:8px 10px;border-radius:999px;border:1px solid var(--border);
-    background:rgba(0,0,0,0.12);
-    font-size:16px;
-  }
-  .chip.active{
-    border-color:var(--yellow);
-    box-shadow:0 0 0 2px rgba(255,201,7,0.25) inset;
-  }
-  .arrow{color:var(--muted);font-weight:900;font-size:18px}
+  .mapLine{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:20px;padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,0.12)}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;border:1px solid var(--border);background:rgba(0,0,0,0.12);font-size:15px}
+  .chip.active{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,201,7,0.25) inset}
+  .chip.locked{opacity:0.55}
+  .arrow{color:var(--muted);font-weight:900;font-size:16px}
 
-  /* Bars */
-  .bars{display:flex;gap:6px;align-items:center}
-  .bar{
-    width:38px;height:16px;border-radius:999px;border:1px solid var(--border);
-    background:rgba(255,255,255,0.08);overflow:hidden;
-  }
-  .fill{height:100%;width:0%;}
+  .bars{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .bar{width:38px;height:16px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,0.08);overflow:hidden}
+  .fill{height:100%;width:0%}
   .fill.fuel{background:var(--yellow)}
-  .fill.water{background:#4FC3F7}
+  .fill.water{background:var(--blue)}
 
-  /* Buttons */
   .btns{display:flex;flex-wrap:wrap;gap:8px}
-  button{
-    padding:12px 14px;
-    border-radius:12px;
-    border:1px solid rgba(255,255,255,0.6);
-    background:rgba(0,0,0,0.15);
-    color:var(--text);
-    font-size:16px;
-    font-weight:800;
-    cursor:pointer;
-    touch-action:manipulation;
-  }
+  button{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.62);background:rgba(0,0,0,0.15);color:var(--text);font-size:16px;font-weight:900;cursor:pointer;touch-action:manipulation}
+  button.primary{border-color:var(--yellow)}
   button:disabled{opacity:0.45;cursor:not-allowed}
-  button.primary{border-color:var(--yellow);}
 
-  /* Status + console */
-  .status{
-    font-size:16px;
-    font-weight:800;
-    padding:10px 12px;
-    border:1px solid var(--border);
-    border-radius:12px;
-    background:rgba(0,0,0,0.18);
-  }
-  .console{
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size:13px;
-    white-space:pre-wrap;
-    color:rgba(255,255,255,0.9);
-    background:rgba(0,0,0,0.18);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:10px;
-    min-height:90px;
-  }
+  .status{font-size:16px;font-weight:900;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,0.18)}
+  .console{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:pre-wrap;color:rgba(255,255,255,0.92);background:rgba(0,0,0,0.18);border:1px solid var(--border);border-radius:12px;padding:10px;min-height:130px}
 </style>
 </head>
+
 <body>
 <div class="wrap">
-
   <div class="top">
     <div>
-      <h1>🚀 Mission: Charity</h1>
-      <div class="sub">Save water. Fly smart. Get “five by five.”</div>
+      <h1>🚀 Mission: Charity Water One</h1>
+      <div class="sub">Comet run (Level 1). Steady flight preserves tomorrow.</div>
     </div>
     <div class="badge" id="wcBadge">💧 Water Condition: 0/5</div>
   </div>
 
   <div class="grid">
-
-    <!-- LEFT -->
     <div class="card">
       <div class="row">
         <div>
@@ -142,7 +74,7 @@
         <div style="text-align:right">
           <div class="k">Fuel</div>
           <div class="v">⛽ <span id="fuelNum">9</span>/9</div>
-          <div class="mini">3 thirds fuel tank</div>
+          <div class="mini">Goal: finish with 6+ to relaunch</div>
         </div>
       </div>
 
@@ -151,36 +83,38 @@
       <div class="row" style="align-items:flex-end">
         <div>
           <div class="k">Fuel thirds</div>
-          <div class="bars" aria-label="Fuel thirds">
+          <div class="bars">
             <div class="bar"><div class="fill fuel" id="fuelBar1"></div></div>
             <div class="bar"><div class="fill fuel" id="fuelBar2"></div></div>
             <div class="bar"><div class="fill fuel" id="fuelBar3"></div></div>
           </div>
-          <div class="mini">Goal: save fuel = more water</div>
+          <div class="mini">Secret: 2/3 fuel (6+) unlocks Level 2</div>
         </div>
 
         <div>
-          <div class="k">Water tank</div>
-          <div class="bars" aria-label="Water tank (5 levels)">
+          <div class="k">Water condition</div>
+          <div class="bars">
             <div class="bar"><div class="fill water" id="waterBar1"></div></div>
             <div class="bar"><div class="fill water" id="waterBar2"></div></div>
             <div class="bar"><div class="fill water" id="waterBar3"></div></div>
             <div class="bar"><div class="fill water" id="waterBar4"></div></div>
             <div class="bar"><div class="fill water" id="waterBar5"></div></div>
           </div>
-          <div class="mini" id="waterText">💧 Water delivered: 0</div>
+          <div class="mini" id="waterText">🌍 Earth status: Critical</div>
         </div>
       </div>
 
       <div class="divider"></div>
 
       <div class="k">Route map</div>
-      <div class="mapLine" role="img" aria-label="Moon to Comet to Earth map">
+      <div class="mapLine">
         <span class="chip active" id="chipMoon">🌙 Moon</span>
         <span class="arrow">➡️</span>
         <span class="chip" id="chipComet">☄️ Comet</span>
         <span class="arrow">➡️</span>
         <span class="chip" id="chipEarth">🌍 Earth</span>
+        <span class="arrow">➡️</span>
+        <span class="chip locked" id="chipBelt">🪨 Asteroid Belt</span>
       </div>
 
       <div class="divider"></div>
@@ -194,79 +128,79 @@
       <div class="console" id="console"></div>
     </div>
 
-    <!-- RIGHT -->
     <div class="card">
       <div class="k" style="margin-bottom:8px">Controls</div>
-
       <div class="btns">
         <button class="primary" id="btnLaunch" onclick="launchMission()">🚀 Launch</button>
-
         <button id="btnChase" onclick="chooseChase()" disabled>🎯 Chase it now</button>
-        <button id="btnLead" onclick="chooseLead()" disabled>🔭 Lead the intercept</button>
-
-        <button id="btnExtract" onclick="landAndExtract()" disabled>🛬⛏️ Land & Extract</button>
+        <button id="btnLead" onclick="chooseLead()" disabled>🔭 Lead & intercept</button>
+        <button id="btnExtract" onclick="landAndExtract()" disabled>🛬⛏️ Land & extract</button>
         <button class="primary" id="btnDeliver" onclick="deliverWater()" disabled>💧 Deliver</button>
-
         <button class="primary" id="btnLaunchAgain" onclick="launchAgain()" disabled>🚀 Launch again</button>
         <button id="btnReset" onclick="resetGame()">🔁 Reset</button>
       </div>
 
       <div class="divider"></div>
-
       <div class="mini" style="line-height:1.45">
-        📌 After launch, choose a plan.<br>
-        ✅ Best rating: <b>Water Condition 5/5</b> (“five by five”).<br>
-        ⭐ Save <b>2/3 fuel</b> (6+) to launch again and unlock Level 2 (Asteroid Belt).
+        Lead & intercept is the “2% correction” path.<br>
+        It arrives steadier and preserves fuel for the next mission.
       </div>
     </div>
-
   </div>
 </div>
 
 <script>
-  // ------- state -------
+  // ===== locked costs (this fixes your issue) =====
+  // Starting fuel = 9
+  // STEADY / Lead total = 3 (finish with 6)
+  // FAST / Chase total = 5 (finish with 4)
+  const COSTS = {
+    launch: 1,
+    chaseBurn: 2,
+    leadBurn: 0, // the 2% correction: basically free compared to chase
+    extractFast: 2,
+    extractSteady: 1,
+    returnFast: 0, // "hot return" is sloppy but we’re keeping total fast=5
+    returnSteady: 1
+  };
+
   let fuel = 9;
+  let waterCondition = 0;
+
   let launched = false;
-  let planChosen = false;
   let plan = ""; // "chase" | "lead"
   let atComet = false;
   let delivered = false;
-
-  let waterCondition = 0;
-  let waterDelivered = 0;
 
   const con = document.getElementById("console");
 
   function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, n)); }
   function setStatus(msg){ document.getElementById("status").textContent = msg; }
+  function setConsole(lines){ con.textContent = lines.join("\n"); }
+  function logTop(line){ con.textContent = line + "\n" + con.textContent; }
 
   function setStage(stage){
-    if (stage === "Moon" || stage === "In Flight") {
+    const moon = document.getElementById("chipMoon");
+    const comet = document.getElementById("chipComet");
+    const earth = document.getElementById("chipEarth");
+    if(stage === "Moon"){
       document.getElementById("stageText").textContent = "🌙 Moon";
-      document.getElementById("chipMoon").classList.add("active");
-      document.getElementById("chipComet").classList.remove("active");
-      document.getElementById("chipEarth").classList.remove("active");
+      moon.classList.add("active"); comet.classList.remove("active"); earth.classList.remove("active");
     }
-    if (stage === "Comet") {
+    if(stage === "Comet"){
       document.getElementById("stageText").textContent = "☄️ Comet";
-      document.getElementById("chipMoon").classList.remove("active");
-      document.getElementById("chipComet").classList.add("active");
-      document.getElementById("chipEarth").classList.remove("active");
+      moon.classList.remove("active"); comet.classList.add("active"); earth.classList.remove("active");
     }
-    if (stage === "Earth") {
+    if(stage === "Earth"){
       document.getElementById("stageText").textContent = "🌍 Earth";
-      document.getElementById("chipMoon").classList.remove("active");
-      document.getElementById("chipComet").classList.remove("active");
-      document.getElementById("chipEarth").classList.add("active");
+      moon.classList.remove("active"); comet.classList.remove("active"); earth.classList.add("active");
     }
-  }
-
-  function setConsole(lines){
-    con.textContent = lines.join("\n");
-  }
-
-  function logTop(line){
-    con.textContent = line + "\n" + con.textContent;
+    if(stage === "Belt"){
+      document.getElementById("stageText").textContent = "🪨 Asteroid Belt";
+      const belt = document.getElementById("chipBelt");
+      belt.classList.remove("locked");
+      belt.classList.add("active");
+    }
   }
 
   function updateFuelUI(){
@@ -289,11 +223,17 @@
   }
 
   function updateWaterUI(){
-    document.getElementById("waterText").textContent = "💧 Water delivered: " + waterDelivered;
+    waterCondition = clamp(waterCondition, 0, 5);
     for (let i=1;i<=5;i++){
       document.getElementById("waterBar"+i).style.width = (waterCondition >= i) ? "100%" : "0%";
     }
     document.getElementById("wcBadge").textContent = "💧 Water Condition: " + waterCondition + "/5";
+    const t = document.getElementById("waterText");
+    if (waterCondition === 0) t.textContent = "🌍 Earth status: Critical (0/5)";
+    else if (waterCondition <= 2) t.textContent = "🌍 Earth status: Unstable ("+waterCondition+"/5)";
+    else if (waterCondition === 3) t.textContent = "🌍 Earth status: Stabilized (3/5)";
+    else if (waterCondition === 4) t.textContent = "🌍 Earth status: Strong (4/5)";
+    else t.textContent = "🌍 Earth status: Thriving (5/5)";
   }
 
   function disableAll(){
@@ -311,141 +251,125 @@
     updateFuelUI();
   }
 
-  // ------- actions -------
   function launchMission(){
     if (launched) return;
     launched = true;
-    setStage("In Flight");
-    setStatus("🚀 Launched. Choose a plan!");
-    logTop("Kepler: Launch confirmed. Choose your intercept plan.");
-    spendFuel(1, "Takeoff burn.");
 
+    setStage("Moon");
+    setStatus("🚀 Launched. Choose your intercept plan.");
+    setConsole([
+      "Kepler: Welcome aboard Charity Water One.",
+      "Kepler: ALERT — Earth reservoirs are at ZERO (0/5).",
+      "Kepler: Water disruption is critical.",
+      "",
+      "Kepler: Choose:",
+      "🎯 Chase it now (fast / fuel heavy)",
+      "🔭 Lead & intercept (2% correction / fuel disciplined)"
+    ]);
+
+    spendFuel(COSTS.launch, "Launch burn.");
     document.getElementById("btnLaunch").disabled = true;
     document.getElementById("btnChase").disabled = false;
     document.getElementById("btnLead").disabled = false;
-
-    // Optional urgency drop on launch (as you described)
-    waterCondition = 2;
-    waterDelivered = 0;
-    updateWaterUI();
-    logTop("Kepler: Water system has dropped. Disruption on Earth. What should we do now?");
   }
 
   function chooseChase(){
-    if (!launched || planChosen || delivered) return;
-    planChosen = true;
+    if (!launched || plan || delivered) return;
     plan = "chase";
-    setStatus("🎯 Chasing it now! (Costs more fuel.)");
-    logTop("Kepler: Chasing current position. Faster now, expensive later.");
-    spendFuel(2, "Chase burn.");
+    setStatus("🎯 Chasing now. Fast, expensive.");
+    setStage("Comet");
 
+    spendFuel(COSTS.chaseBurn, "Chase burn.");
     document.getElementById("btnChase").disabled = true;
     document.getElementById("btnLead").disabled = true;
     document.getElementById("btnExtract").disabled = false;
-    document.getElementById("btnDeliver").disabled = false;
   }
 
   function chooseLead(){
-    if (!launched || planChosen || delivered) return;
-    planChosen = true;
+    if (!launched || plan || delivered) return;
     plan = "lead";
-    setStatus("🔭 Leading the intercept! (Smarter burn.)");
-    logTop("Kepler: Leading intercept. Steady wins.");
-    spendFuel(1, "Lead-intercept burn.");
+    setStatus("🔭 Leading intercept. Steady wins.");
+    setStage("Comet");
 
+    spendFuel(COSTS.leadBurn, "2% intercept correction.");
     document.getElementById("btnChase").disabled = true;
     document.getElementById("btnLead").disabled = true;
     document.getElementById("btnExtract").disabled = false;
-    document.getElementById("btnDeliver").disabled = false;
   }
 
   function landAndExtract(){
-    if (!launched || delivered) return;
-    if (!planChosen){
-      setStatus("🧠 Choose a plan first.");
-      logTop("Kepler: Plan required before approach.");
-      return;
-    }
+    if (!launched || !plan || delivered) return;
     if (atComet) return;
-
     atComet = true;
-    setStage("Comet");
-    setStatus("🛬⛏️ Landed & extracting ice!");
-    const extractCost = (plan === "chase") ? 2 : 1;
-    spendFuel(extractCost, "Match velocity + land + extract.");
-    logTop("Kepler: Extraction running. Fill tanks. Stay steady.");
+
+    setStatus("🛬⛏️ Landed. Extracting comet ice…");
+    const cost = (plan === "chase") ? COSTS.extractFast : COSTS.extractSteady;
+    spendFuel(cost, "Match velocity + land + extract.");
+
+    document.getElementById("btnExtract").disabled = true;
+    document.getElementById("btnDeliver").disabled = false;
   }
 
   function deliverWater(){
-    if (!launched || delivered) return;
-
-    if (!atComet){
-      setStatus("☄️ You must Land & Extract first.");
-      logTop("Kepler: Cannot deliver. Land & Extract first.");
-      return;
-    }
+    if (!launched || !atComet || delivered) return;
+    delivered = true;
 
     setStage("Earth");
-    setStatus("💧 Delivering water to Earth!");
-    spendFuel(1, "Return to Earth burn.");
+    setStatus("💧 Delivering to Earth…");
 
-    delivered = true;
-    document.getElementById("btnExtract").disabled = true;
-    document.getElementById("btnDeliver").disabled = true;
+    const returnCost = (plan === "chase") ? COSTS.returnFast : COSTS.returnSteady;
+    spendFuel(returnCost, "Return / delivery burn.");
 
-    // Final Water Condition score based on fuel remaining AFTER delivery
-    if (fuel >= 7) waterCondition = 5;
-    else if (fuel === 6) waterCondition = 4;
-    else if (fuel === 5) waterCondition = 3;
-    else if (fuel === 4) waterCondition = 2;
-    else waterCondition = 1;
-
-    // Simple water points
-    waterDelivered = waterCondition * 20;
+    // Score logic (your philosophy):
+    // Lead & intercept restores to 3/5 and preserves margin.
+    // Chase can restore to 5/5 but strands you.
+    waterCondition = (plan === "lead") ? 3 : 5;
     updateWaterUI();
 
-    // Level 2 gate: must have 2/3 fuel (6+) AFTER delivery
-    const canLaunchAgain = (fuel >= 6);
+    // Relaunch rule: must be 6+ fuel AND must be lead path.
+    const canLaunchAgain = (fuel >= 6) && (plan === "lead");
+    document.getElementById("btnDeliver").disabled = true;
     document.getElementById("btnLaunchAgain").disabled = !canLaunchAgain;
 
-    // FINISHING CONSOLE (the thing you asked for)
     if (canLaunchAgain){
       setConsole([
         "Kepler: Earth hydration stabilized.",
-        "Kepler: Water systems returning to green.",
-        "Kepler: You flew steady when it mattered.",
+        "Kepler: Water Condition restored to 3/5.",
         "",
-        "Kepler: Fuel reserves sufficient.",
-        "Kepler: Trajectory plotted for the Asteroid Belt.",
-        "",
-        "Kepler: This is how explorers win — not by rushing, but by planning.",
-        "Kepler: Welcome aboard Charity I, Pilot.",
-        "Kepler: Level 2 mission standing by."
+        "Kepler: Fuel reserves preserved (2/3 tank).",
+        "Kepler: Launch again authorized.",
+        "Kepler: Next mission: Asteroid Belt (Level 2)."
       ]);
-      setStatus("✅ Water delivered. You can Launch again → Level 2.");
+      setStatus("✅ Stabilized to 3/5. 🚀 Launch again unlocked.");
     } else {
       setConsole([
-        "Kepler: Earth hydrated. Good work.",
-        "Kepler: Fuel reserves below safe margin.",
+        "Kepler: Earth hydration surging.",
+        "Kepler: Water Condition restored to 5/5.",
         "",
+        "Kepler: Fuel reserves below safe margin.",
         "Kepler: We cannot leave the gravity well.",
-        "Kepler: Explorers must protect tomorrow’s mission.",
         "",
         "Kepler: Would you like to try again?"
       ]);
-      setStatus("✅ Water delivered. ❌ Not enough fuel to Launch again. Try again?");
+      setStatus("✅ Restored… but you’re stuck. Try again?");
     }
   }
 
   function launchAgain(){
     if (!delivered) return;
 
-    if (fuel >= 6){
-      setStatus("🚀 Launch authorized! Level 2 (Asteroid Belt) coming soon…");
-      logTop("Kepler: Course set for the Asteroid Belt. Level 2 coming soon.");
+    if (fuel >= 6 && plan === "lead"){
+      setStage("Belt");
+      setStatus("🚀 Course set for the Asteroid Belt. Level 2 coming soon.");
+      setConsole([
+        "Kepler: Launch confirmed.",
+        "Kepler: Charity Water One departing Earth orbit.",
+        "",
+        "Kepler: Asteroid Belt trajectory plotted.",
+        "Kepler: Level 2 coming soon."
+      ]);
     } else {
-      setStatus("❌ Not enough fuel to leave Earth’s gravity well. Try again?");
-      logTop("Kepler: Departure reserves insufficient. Try again.");
+      setStatus("❌ Not enough fuel to leave the gravity well. Try again?");
     }
 
     document.getElementById("btnLaunchAgain").disabled = true;
@@ -453,20 +377,17 @@
 
   function resetGame(){
     fuel = 9;
+    waterCondition = 0;
     launched = false;
-    planChosen = false;
     plan = "";
     atComet = false;
     delivered = false;
 
-    waterCondition = 0;
-    waterDelivered = 0;
-
     setStage("Moon");
     setStatus("✅ Click Launch to begin.");
     setConsole([
-      "Kepler: Welcome aboard Charity.",
-      "Kepler: Deliver clean water. Fly smart."
+      "Kepler: Welcome aboard Charity Water One.",
+      "Kepler: Earth reservoirs are low. Pilot… we need you."
     ]);
 
     document.getElementById("btnLaunch").disabled = false;
@@ -476,6 +397,11 @@
     document.getElementById("btnDeliver").disabled = true;
     document.getElementById("btnLaunchAgain").disabled = true;
 
+    // reset belt chip
+    const belt = document.getElementById("chipBelt");
+    belt.classList.remove("active");
+    belt.classList.add("locked");
+
     updateFuelUI();
     updateWaterUI();
   }
@@ -484,4 +410,5 @@
 </script>
 </body>
 </html>
+
 
