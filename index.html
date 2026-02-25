@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mission: Charity</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #0b1a2e; color: #fff; margin: 0; padding: 16px; }
+    h1 { margin: 8px 0 6px; }
+    p { margin: 6px 0; }
+    .panel { max-width: 520px; margin: 12px auto; padding: 12px; border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; }
+    .fuel { font-size: 22px; margin: 10px 0; }
+    button { padding: 10px 14px; margin: 8px 6px; font-size: 16px; border-radius: 10px; border: 1px solid #fff; background: transparent; color: #fff; }
+    button:disabled { opacity: 0.45; }
+    #status { min-height: 52px; }
+  </style>
+</head>
+<body>
+  <h1>Mission: Charity</h1>
+  <p>You are piloting the ship Charity to deliver clean water.</p>
+
+  <div class="panel">
+    <div class="fuel">Fuel Remaining: <span id="fuel">9</span> / 9</div>
+    <p id="status">Click Launch to begin.</p>
+
+    <div>
+      <button id="btnLaunch" onclick="launchMission()">Launch</button>
+      <button id="btnBurn" onclick="burnEngines()" disabled>Burn Engines</button>
+      <button id="btnCorrect" onclick="correctCourse()" disabled>Correct Course</button>
+      <button id="btnDeliver" onclick="deliverWater()" disabled>Deliver Water</button>
+      <button id="btnReset" onclick="resetGame()">Reset</button>
+    </div>
+  </div>
+
+<script>
+  let fuel = 9; // 3 thirds = 9 units, kid-friendly
+  let launched = false;
+  let delivered = false;
+
+  function setStatus(msg) {
+    document.getElementById("status").innerText = msg;
+  }
+
+  function updateFuel() {
+    document.getElementById("fuel").innerText = fuel;
+    if (fuel <= 0) {
+      fuel = 0;
+      setStatus("Out of fuel. Mission failed. Try again.");
+      document.getElementById("btnBurn").disabled = true;
+      document.getElementById("btnCorrect").disabled = true;
+      document.getElementById("btnDeliver").disabled = true;
+    }
+  }
+
+  function launchMission() {
+    if (launched) return;
+    launched = true;
+    fuel -= 1;
+    setStatus("Launched. Heading toward the asteroid.");
+    document.getElementById("btnLaunch").disabled = true;
+    document.getElementById("btnBurn").disabled = false;
+    document.getElementById("btnCorrect").disabled = false;
+    document.getElementById("btnDeliver").disabled = false;
+    updateFuel();
+  }
+
+  function burnEngines() {
+    if (!launched || delivered) return;
+    fuel -= 1;
+    setStatus("Burned fuel to adjust trajectory.");
+    updateFuel();
+  }
+
+  function correctCourse() {
+    if (!launched || delivered) return;
+    fuel -= 1;
+    setStatus("Course corrected.");
+    updateFuel();
+  }
+
+  function deliverWater() {
+    if (!launched || delivered) return;
+    delivered = true;
+
+    // Hidden Easter egg rule: DEFCON 5 requires finishing with 6+ fuel remaining.
+    // We do not reveal the number, we just show the outcome.
+    if (fuel >= 6) {
+      setStatus("Water delivered to Earth. DEFCON 5 achieved, World Water Hydration unlocked.");
+    } else {
+      setStatus("Water delivered to Earth. Not enough reserve to leave Earth’s gravity well. Try again.");
+    }
+
+    document.getElementById("btnBurn").disabled = true;
+    document.getElementById("btnCorrect").disabled = true;
+    document.getElementById("btnDeliver").disabled = true;
+    updateFuel();
+  }
+
+  function resetGame() {
+    fuel = 9;
+    launched = false;
+    delivered = false;
+    document.getElementById("btnLaunch").disabled = false;
+    document.getElementById("btnBurn").disabled = true;
+    document.getElementById("btnCorrect").disabled = true;
+    document.getElementById("btnDeliver").disabled = true;
+    document.getElementById("fuel").innerText = fuel;
+    setStatus("Click Launch to begin.");
+  }
+</script>
+</body>
+</html>
