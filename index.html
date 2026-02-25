@@ -36,6 +36,8 @@
   .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;border:1px solid var(--border);background:rgba(0,0,0,0.12);font-size:15px}
   .chip.active{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,201,7,0.25) inset}
   .chip.locked{opacity:0.55}
+  .chip.pulse{animation:pulse 0.9s ease-in-out 2}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
   .arrow{color:var(--muted);font-weight:900;font-size:16px}
 
   .bars{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -51,6 +53,43 @@
 
   .status{font-size:16px;font-weight:900;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,0.18)}
   .console{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:pre-wrap;color:rgba(255,255,255,0.92);background:rgba(0,0,0,0.18);border:1px solid var(--border);border-radius:12px;padding:10px;min-height:130px}
+
+  /* Fireworks overlay */
+  #fireworks{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    pointer-events:none;overflow:hidden;z-index:1000;
+    font-size:30px;
+  }
+  .fw{
+    position:absolute;
+    animation:explode 1.15s ease-out forwards;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,0.35));
+  }
+  @keyframes explode{
+    0%{transform:translateY(0) scale(0.6);opacity:1}
+    100%{transform:translateY(-140px) scale(1.8);opacity:0}
+  }
+
+  /* Victory banner */
+  #banner{
+    position:fixed;left:50%;top:18px;transform:translateX(-50%);
+    z-index:1100;
+    padding:10px 14px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,0.6);
+    background:rgba(0,0,0,0.28);
+    font-weight:1000;
+    letter-spacing:0.2px;
+    display:none;
+    white-space:nowrap;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  }
+  #banner.show{display:block;animation:bannerpop 1.5s ease-out forwards}
+  @keyframes bannerpop{
+    0%{opacity:0;transform:translateX(-50%) translateY(-8px) scale(0.98)}
+    18%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.02)}
+    100%{opacity:0;transform:translateX(-50%) translateY(-8px) scale(1)}
+  }
 </style>
 </head>
 
@@ -59,7 +98,7 @@
   <div class="top">
     <div>
       <h1>🚀 Mission: Charity Water One</h1>
-      <div class="sub">Comet run (Level 1). Steady flight preserves tomorrow.</div>
+      <div class="sub">Level 1 (Comet). Steady flight preserves tomorrow.</div>
     </div>
     <div class="badge" id="wcBadge">💧 Water Condition: 0/5</div>
   </div>
@@ -74,7 +113,7 @@
         <div style="text-align:right">
           <div class="k">Fuel</div>
           <div class="v">⛽ <span id="fuelNum">9</span>/9</div>
-          <div class="mini">Goal: finish with 6+ to relaunch</div>
+          <div class="mini">Secret: finish with 6+ to launch again</div>
         </div>
       </div>
 
@@ -88,7 +127,7 @@
             <div class="bar"><div class="fill fuel" id="fuelBar2"></div></div>
             <div class="bar"><div class="fill fuel" id="fuelBar3"></div></div>
           </div>
-          <div class="mini">Secret: 2/3 fuel (6+) unlocks Level 2</div>
+          <div class="mini">One mission should cost ~1/3 tank if flown right</div>
         </div>
 
         <div>
@@ -142,25 +181,28 @@
 
       <div class="divider"></div>
       <div class="mini" style="line-height:1.45">
-        Lead & intercept is the “2% correction” path.<br>
-        It arrives steadier and preserves fuel for the next mission.
+        🔭 Lead & intercept is the “2% correction” path.<br>
+        It looks slower… and wins the future.
       </div>
     </div>
   </div>
 </div>
 
+<div id="fireworks"></div>
+<div id="banner">🎆 Captain Certified — Level 2 Unlocked! 🎆</div>
+
 <script>
-  // ===== locked costs (this fixes your issue) =====
-  // Starting fuel = 9
-  // STEADY / Lead total = 3 (finish with 6)
-  // FAST / Chase total = 5 (finish with 4)
+  // Locked costs:
+  // Start 9
+  // Lead path total = 3 → ends 6 → Launch Again enabled
+  // Chase path total = 5 → ends 4 → Launch Again disabled
   const COSTS = {
     launch: 1,
     chaseBurn: 2,
-    leadBurn: 0, // the 2% correction: basically free compared to chase
+    leadBurn: 0,
     extractFast: 2,
     extractSteady: 1,
-    returnFast: 0, // "hot return" is sloppy but we’re keeping total fast=5
+    returnFast: 0,
     returnSteady: 1
   };
 
@@ -176,8 +218,8 @@
 
   function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, n)); }
   function setStatus(msg){ document.getElementById("status").textContent = msg; }
-  function setConsole(lines){ con.textContent = lines.join("\n"); }
-  function logTop(line){ con.textContent = line + "\n" + con.textContent; }
+  function setConsole(lines){ con.textContent = lines.join("\\n"); }
+  function logTop(line){ con.textContent = line + "\\n" + con.textContent; }
 
   function setStage(stage){
     const moon = document.getElementById("chipMoon");
@@ -199,7 +241,8 @@
       document.getElementById("stageText").textContent = "🪨 Asteroid Belt";
       const belt = document.getElementById("chipBelt");
       belt.classList.remove("locked");
-      belt.classList.add("active");
+      belt.classList.add("active","pulse");
+      setTimeout(()=>belt.classList.remove("pulse"), 1600);
     }
   }
 
@@ -228,6 +271,7 @@
       document.getElementById("waterBar"+i).style.width = (waterCondition >= i) ? "100%" : "0%";
     }
     document.getElementById("wcBadge").textContent = "💧 Water Condition: " + waterCondition + "/5";
+
     const t = document.getElementById("waterText");
     if (waterCondition === 0) t.textContent = "🌍 Earth status: Critical (0/5)";
     else if (waterCondition <= 2) t.textContent = "🌍 Earth status: Unstable ("+waterCondition+"/5)";
@@ -251,12 +295,35 @@
     updateFuelUI();
   }
 
+  function launchFireworks(){
+    const container = document.getElementById("fireworks");
+    container.innerHTML = "";
+    const icons = ["🎆","🎇","✨","💥"];
+    for (let i=0;i<26;i++){
+      const fw = document.createElement("div");
+      fw.className = "fw";
+      fw.textContent = icons[Math.floor(Math.random()*icons.length)];
+      fw.style.left = (Math.random()*100) + "%";
+      fw.style.top = (Math.random()*85) + "%";
+      container.appendChild(fw);
+      setTimeout(()=>fw.remove(), 1200);
+    }
+  }
+
+  function showBanner(){
+    const b = document.getElementById("banner");
+    b.classList.remove("show");
+    void b.offsetWidth; // restart animation
+    b.classList.add("show");
+  }
+
   function launchMission(){
     if (launched) return;
     launched = true;
 
     setStage("Moon");
     setStatus("🚀 Launched. Choose your intercept plan.");
+
     setConsole([
       "Kepler: Welcome aboard Charity Water One.",
       "Kepler: ALERT — Earth reservoirs are at ZERO (0/5).",
@@ -276,8 +343,8 @@
   function chooseChase(){
     if (!launched || plan || delivered) return;
     plan = "chase";
-    setStatus("🎯 Chasing now. Fast, expensive.");
     setStage("Comet");
+    setStatus("🎯 Chasing now. Fast, expensive.");
 
     spendFuel(COSTS.chaseBurn, "Chase burn.");
     document.getElementById("btnChase").disabled = true;
@@ -288,8 +355,8 @@
   function chooseLead(){
     if (!launched || plan || delivered) return;
     plan = "lead";
-    setStatus("🔭 Leading intercept. Steady wins.");
     setStage("Comet");
+    setStatus("🔭 Leading intercept. Steady wins.");
 
     spendFuel(COSTS.leadBurn, "2% intercept correction.");
     document.getElementById("btnChase").disabled = true;
@@ -303,6 +370,7 @@
     atComet = true;
 
     setStatus("🛬⛏️ Landed. Extracting comet ice…");
+
     const cost = (plan === "chase") ? COSTS.extractFast : COSTS.extractSteady;
     spendFuel(cost, "Match velocity + land + extract.");
 
@@ -320,14 +388,11 @@
     const returnCost = (plan === "chase") ? COSTS.returnFast : COSTS.returnSteady;
     spendFuel(returnCost, "Return / delivery burn.");
 
-    // Score logic (your philosophy):
-    // Lead & intercept restores to 3/5 and preserves margin.
-    // Chase can restore to 5/5 but strands you.
     waterCondition = (plan === "lead") ? 3 : 5;
     updateWaterUI();
 
-    // Relaunch rule: must be 6+ fuel AND must be lead path.
     const canLaunchAgain = (fuel >= 6) && (plan === "lead");
+
     document.getElementById("btnDeliver").disabled = true;
     document.getElementById("btnLaunchAgain").disabled = !canLaunchAgain;
 
@@ -349,7 +414,7 @@
         "Kepler: Fuel reserves below safe margin.",
         "Kepler: We cannot leave the gravity well.",
         "",
-        "Kepler: Would you like to try again?"
+        "Kepler: Try again. (Steady flight preserves tomorrow.)"
       ]);
       setStatus("✅ Restored… but you’re stuck. Try again?");
     }
@@ -361,13 +426,18 @@
     if (fuel >= 6 && plan === "lead"){
       setStage("Belt");
       setStatus("🚀 Course set for the Asteroid Belt. Level 2 coming soon.");
+      launchFireworks();
+      showBanner();
+
       setConsole([
+        "Kepler: Five by five.",
         "Kepler: Launch confirmed.",
         "Kepler: Charity Water One departing Earth orbit.",
         "",
         "Kepler: Asteroid Belt trajectory plotted.",
         "Kepler: Level 2 coming soon."
       ]);
+
     } else {
       setStatus("❌ Not enough fuel to leave the gravity well. Try again?");
     }
@@ -385,9 +455,11 @@
 
     setStage("Moon");
     setStatus("✅ Click Launch to begin.");
+
     setConsole([
       "Kepler: Welcome aboard Charity Water One.",
-      "Kepler: Earth reservoirs are low. Pilot… we need you."
+      "Kepler: Mission: recover comet-ice and restore Earth’s water systems.",
+      "Kepler: Remember: steady flight preserves future missions."
     ]);
 
     document.getElementById("btnLaunch").disabled = false;
@@ -397,10 +469,12 @@
     document.getElementById("btnDeliver").disabled = true;
     document.getElementById("btnLaunchAgain").disabled = true;
 
-    // reset belt chip
     const belt = document.getElementById("chipBelt");
-    belt.classList.remove("active");
+    belt.classList.remove("active","pulse");
     belt.classList.add("locked");
+
+    document.getElementById("fireworks").innerHTML = "";
+    document.getElementById("banner").classList.remove("show");
 
     updateFuelUI();
     updateWaterUI();
@@ -410,5 +484,4 @@
 </script>
 </body>
 </html>
-
 
